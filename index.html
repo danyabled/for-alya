@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Для Али 💐</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;700&family=Pacifico&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg1: #0f2027;
+  --bg2: #203a43;
+  --bg3: #2c5364;
+  --accent: #ff8fab;
+  --soft: #ffd6e8;
+  --text: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  font-family: 'Montserrat', sans-serif;
+  background: linear-gradient(120deg, var(--bg1), var(--bg2), var(--bg3));
+  color: var(--text);
+  overflow-x: hidden;
+}
+
+.background {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+}
+
+.flower {
+  position: absolute;
+  font-size: 24px;
+  opacity: 0.15;
+  animation: float 20s linear infinite;
+}
+
+@keyframes float {
+  from { transform: translateY(110vh) rotate(0deg); }
+  to   { transform: translateY(-10vh) rotate(360deg); }
+}
+
+.container {
+  max-width: 900px;
+  margin: auto;
+  padding: 60px 20px;
+  text-align: center;
+}
+
+.title {
+  font-family: 'Pacifico', cursive;
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  margin-bottom: 20px;
+  color: var(--soft);
+  animation: glow 3s infinite alternate;
+}
+
+@keyframes glow {
+  from { text-shadow: 0 0 10px rgba(255, 214, 232, 0.3); }
+  to   { text-shadow: 0 0 30px rgba(255, 214, 232, 0.8); }
+}
+
+.subtitle {
+  font-size: 1.2rem;
+  opacity: 0.9;
+  margin-bottom: 50px;
+}
+
+.card {
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(12px);
+  border-radius: 24px;
+  padding: 40px;
+  margin-bottom: 40px;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+  animation: fadeUp 1.2s ease;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.message {
+  font-size: 1.1rem;
+  line-height: 1.8;
+}
+
+.message span {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.button {
+  display: inline-block;
+  margin-top: 30px;
+  padding: 15px 40px;
+  border-radius: 50px;
+  background: linear-gradient(135deg, #ff8fab, #ffc2d1);
+  color: #2c003e;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 10px 30px rgba(255, 143, 171, 0.4);
+}
+
+.button:hover {
+  transform: translateY(-4px) scale(1.03);
+  box-shadow: 0 20px 40px rgba(255, 143, 171, 0.6);
+}
+
+.hidden {
+  display: none;
+}
+
+.final {
+  font-size: 1.3rem;
+  margin-top: 30px;
+  animation: fadeUp 1s ease;
+}
+
+.footer {
+  opacity: 0.5;
+  margin-top: 60px;
+  font-size: 0.9rem;
+}
+</style>
+</head>
+
+<body>
+
+<div class="background" id="bg"></div>
+
+<div class="container">
+  <div class="title">Аля 🌸</div>
+  <div class="subtitle">Этот сайт только для тебя</div>
+
+  <div class="card">
+    <div class="message">
+      Я знаю, что тебе сейчас не очень хорошо,  
+      но знай — ты <span>сильная</span>, <span>красивая</span> и  
+      обязательно скоро <span>поправишься</span> 💗  
+      <br><br>
+      Пусть этот маленький сайт будет как тёплое сообщение,  
+      которое обнимает тебя, даже когда меня нет рядом.
+    </div>
+
+    <div class="button" onclick="showFinal()">Нажми сюда ✨</div>
+
+    <div id="finalText" class="final hidden">
+      Ты справишься.  
+      Я в тебя верю.  
+      И ты мне очень дорога 🌷
+    </div>
+  </div>
+
+  <div class="footer">
+    Сделано с заботой и немного магией ✨
+  </div>
+</div>
+
+<script>
+// цветочки на фоне
+const bg = document.getElementById('bg');
+const flowers = ['🌸','🌷','🌼','💮','🌺'];
+
+for (let i = 0; i < 30; i++) {
+  const f = document.createElement('div');
+  f.className = 'flower';
+  f.textContent = flowers[Math.floor(Math.random() * flowers.length)];
+  f.style.left = Math.random() * 100 + 'vw';
+  f.style.animationDuration = 15 + Math.random() * 15 + 's';
+  f.style.fontSize = 16 + Math.random() * 30 + 'px';
+  bg.appendChild(f);
+}
+
+// кнопка
+function showFinal() {
+  document.getElementById('finalText').classList.remove('hidden');
+}
+</script>
+
+</body>
+</html>
